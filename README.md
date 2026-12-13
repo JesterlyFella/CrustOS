@@ -67,6 +67,6 @@ CrustOS is meant to be a daily OS that runs the programs people already have. Ma
 
 ## Status
 
-In active development. CrustOS started on 5 December 2026; the project is at 0.1 "Ferrous". Updates land in [STATUS.md](STATUS.md).
+In active development. CrustOS started on 5 December 2026; the project is at 0.1 "Ferrous". What works is in [STATUS.md](STATUS.md); what changed each time is in [PATCHNOTES.md](PATCHNOTES.md).
 
 If you like it, a ⭐ helps.
