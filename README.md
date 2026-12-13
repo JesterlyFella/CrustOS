@@ -51,19 +51,19 @@ CrustOS has a test corpus of 771 programs (C, C++, Rust, .NET, 32-bit and 64-bit
 - **No Bluetooth, NTFS, webcams, sleep or hibernate, USB audio, multiple monitors** yet. Wi-Fi works only against a simulated adapter.
 - **Little security.** Windows security objects exist so programs can query them, but there is one administrator, files are not protected from anyone and there are no passwords yet.
 - **One big kernel lock.** CPU-heavy programs use all cores; heavy system-call traffic does not scale yet.
-- **Windows programs are a moving target.** Many run, some run with visible gaps, some don't run. Kernel anti-cheat will never be supported, and loading real Windows kernel drivers is a later goal, not a feature.
+- **Windows programs are a moving target.** Many run, some run with visible gaps, some don't run. Kernel anti-cheat will never be supported. **Windows drivers (`.sys`, UMDF) do not load yet**; that is a planned goal (see below), so programs that need their own driver don't work today.
 - **English only** for now.
 
-## Where it is going
+## Goals in the works
 
-Planned, in this order (plans, not promises):
+CrustOS is meant to be a daily OS that runs the programs people already have. Many apps depend on drivers or on the plumbing around them, so that is where the work is heading. Plans, not promises, roughly in this order:
 
-1. Windows basics: services, installer helper programs, runtimes, file associations, saved passwords, the browser sandbox, game controllers, video playback
-2. Real GPU drivers, NVIDIA first
-3. Laptops: Wi-Fi, power and battery
-4. Bluetooth, NTFS drives, webcams
-5. Compatibility with Windows device drivers
-6. After that: a reliability pass, a smarter memory system, multi-core speed, real file permissions, multiple monitors, sleep, snapshots and safe updates, an app SDK for writing CrustOS apps in Rust
+1. **Windows basics (in progress, paused):** services and the task scheduler, installer helper programs and runtimes (Visual C++, DirectX, .NET 8/9, PowerShell 7), file associations, tray icons and drag and drop, saved passwords and encryption, the browser sandbox, game controllers, video playback.
+2. **Real GPU drivers, NVIDIA first**, then AMD and Intel: real rendering and Vulkan instead of the CPU.
+3. **Laptops:** Intel Wi-Fi, battery, power and touchpad support.
+4. **Bluetooth, NTFS drives and webcams.**
+5. **Windows driver compatibility:** running real Windows drivers. First user-mode drivers (UMDF), then kernel-mode ones (KMDF and WDM `.sys` files), so vendor tools and devices that ship their own driver can work. This is a big piece of its own and the main goal behind the daily-OS idea. Kernel anti-cheat stays out of scope for good.
+6. **After that:** a reliability pass, a smarter memory system with a leaner idle footprint, multi-core speed (splitting the big kernel lock), real file permissions, multiple monitors and refresh rates, sleep and USB audio, snapshots and safe updates, and an SDK for writing CrustOS apps in Rust.
 
 ## Status
 

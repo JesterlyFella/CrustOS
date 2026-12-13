@@ -59,9 +59,12 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 **Run 5e3, "Windows basics"**, paused for now. Six areas were in the works:
 services and the task scheduler, helper programs and runtimes (regsvr32, rundll32, Visual C++ and DirectX installers, PowerShell 7, .NET 8 and 9, Node.js, git and pip checks), shell integration (file associations, tray icons, drag and drop, startup apps), secrets and crypto (DPAPI, Credential Manager, CNG), browser sandboxing and an admin prompt, and game controllers and video playback.
 
-## Next
+## Next (plans, not promises)
 
 1. Finish Windows basics
-2. Real GPU drivers (NVIDIA first), then laptops, Bluetooth, NTFS and webcams
-3. Windows device driver compatibility
-4. Reliability, memory, multi-core speed, file permissions, multiple monitors, sleep, snapshots and updates, an SDK for apps
+2. Real GPU drivers: NVIDIA first, then AMD and Intel
+3. Laptops: Wi-Fi, battery and power, touchpads
+4. Bluetooth, NTFS drives and webcams
+5. **Windows driver compatibility:** user-mode drivers (UMDF) first, then kernel-mode `.sys` drivers (KMDF/WDM), so apps and devices that depend on their own driver can run. Today no Windows driver loads.
+6. An idle-memory check on a 32 GB machine (the aim is a few percent used when idle)
+7. Reliability, memory management, multi-core speed, file permissions, multiple monitors, sleep, snapshots and updates, an app SDK
