@@ -4,7 +4,7 @@
 
 ![The CrustOS desktop](screenshots/desktop.png)
 
-CrustOS boots from BIOS or UEFI straight into its own software-rendered desktop. There is no Linux underneath and no Windows code: the kernel, the shell, the apps, the network stack, the drivers and the Windows system DLLs (`ntdll`, `kernelbase`, `kernel32`, `advapi32` and more) are written for it, in Rust. About 360,000 lines of Rust, nothing phoning home, no antivirus.
+CrustOS boots from BIOS or UEFI straight into its own software-rendered desktop. There is no Linux underneath and no Windows code: the kernel, the shell, the apps, the network stack, the drivers and the Windows system DLLs (`ntdll`, `kernelbase`, `kernel32`, `advapi32` and more) are written for it, in Rust. About 360,000 lines of Rust (about 500,000 lines of everything we wrote, counting C test programs, test scripts and docs), nothing phoning home, no antivirus.
 
 Where Windows programs need more than that, CrustOS runs **Wine's unmodified DLLs** (user32, gdi32 and many others) on top of its own layers, plus open-source runtimes such as Wine Mono, Mesa, DXVK and Chromium. The source is not public yet; this repo is a showcase and a progress log.
 
