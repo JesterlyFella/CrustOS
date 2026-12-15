@@ -1,6 +1,6 @@
 # CrustOS status
 
-Last updated: 13 December 2026. Version 0.1 "Ferrous".
+Last updated: 15 December 2026. Version 0.1 "Ferrous".
 
 CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows programs. This page says what works, how it was checked, and what doesn't. **Everything was tested in virtual machines (mostly QEMU). Nothing has run on a physical PC yet.**
 
@@ -56,8 +56,7 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-**Run 5e3, "Windows basics"**, paused for now. Six areas were in the works:
-services and the task scheduler, helper programs and runtimes (regsvr32, rundll32, Visual C++ and DirectX installers, PowerShell 7, .NET 8 and 9, Node.js, git and pip checks), shell integration (file associations, tray icons, drag and drop, startup apps), secrets and crypto (DPAPI, Credential Manager, CNG), browser sandboxing and an admin prompt, and game controllers and video playback.
+**Run 5e3, "Windows basics"**, resumed on 15 December after a two-day pause. Six areas are being built side by side and each already has first work saved: services and the task scheduler, helper programs and runtimes (regsvr32, rundll32, Visual C++ and DirectX installers, PowerShell 7, .NET 8 and 9, plus Node.js, git and pip checks), shell integration (file associations, tray icons, drag and drop, startup apps), secrets and crypto (DPAPI, Credential Manager, CNG), browser sandboxing and an admin prompt, and game controllers and video playback. After that come a merge, a full test pass and two independent reviews. Nothing here counts as working until it has passed those.
 
 ## Next (plans, not promises)
 

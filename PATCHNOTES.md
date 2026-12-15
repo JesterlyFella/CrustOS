@@ -4,6 +4,13 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 15 December 2026: Windows basics resumed
+
+**In progress**
+- Run 5e3 (services, installer helper programs and runtimes, shell integration, saved passwords and encryption, browser sandbox, game controllers and video) is running again after a pause. Details in [STATUS.md](STATUS.md). Results will be posted here once they are tested.
+
+---
+
 ## 13 December 2026: 32-bit programs, Steam's client and safer saving
 
 **Added**
