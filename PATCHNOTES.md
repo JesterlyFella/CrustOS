@@ -4,10 +4,12 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
-## 15 December 2026: Windows basics resumed
+## 15 December 2026: Windows basics built and merged, testing now
 
 **In progress**
-- Run 5e3 (services, installer helper programs and runtimes, shell integration, saved passwords and encryption, browser sandbox, game controllers and video) is running again after a pause. Details in [STATUS.md](STATUS.md). Results will be posted here once they are tested.
+- Run 5e3 (services, installer helper programs and runtimes, shell integration, saved passwords and encryption, browser sandbox, game controllers and video) finished building. All six areas are merged into one tree, two independent reviews ran, and their findings were fixed (a lower-trust program can no longer send window messages to a higher-trust one, a hung service can no longer block the service manager, and closed Microsoft DLLs were taken out of the system image).
+- A full test pass of the merged tree is running now. Until it finishes, none of this counts as working. Results will be posted here.
+- Known gaps already on record: the task scheduler does not work, DirectInput on the virtual game pad fails, damaged WAV and AVI files can crash Wine's own media player DLLs, and video decoding is not there yet.
 
 ---
 
