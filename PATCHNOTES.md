@@ -4,12 +4,31 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
-## 15 December 2026: Windows basics built and merged, testing now
+## 16 December 2026: Windows basics (run 5e3), tested
 
-**In progress**
-- Run 5e3 (services, installer helper programs and runtimes, shell integration, saved passwords and encryption, browser sandbox, game controllers and video) finished building. All six areas are merged into one tree, two independent reviews ran, and their findings were fixed (a lower-trust program can no longer send window messages to a higher-trust one, a hung service can no longer block the service manager, and closed Microsoft DLLs were taken out of the system image).
-- A full test pass of the merged tree is running now. Until it finishes, none of this counts as working. Results will be posted here.
-- Known gaps already on record: the task scheduler does not work, DirectInput on the virtual game pad fails, damaged WAV and AVI files can crash Wine's own media player DLLs, and video decoding is not there yet.
+**Added**
+- **Services:** CrustOS has its own service manager, with `sc` and `net` commands. Services can start automatically, on demand or delayed, with dependencies and recovery actions. MSI installers that add services work, and so does NSSM (a real open-source service installer).
+- **File associations and shell integration:** files open with the program registered for them, there is an Open with dialog, tray icons with tooltips, startup programs, and Settings pages for default apps and startup apps.
+- **Saved passwords and encryption:** Credential Manager, DPAPI and the Windows crypto APIs (CNG, CryptoAPI, key storage).
+- **Browser sandbox:** Chromium, Chrome and Electron now run their test ladders without turning the sandbox off. Programs have trust levels, and a lower-trust program can no longer send window messages to a higher-trust one.
+- **Helper programs and runtimes:** regsvr32, rundll32, Windows script hosts (VBScript, JScript), Visual C++ runtimes, DirectX runtime DLLs, .NET 8 and 9 and PowerShell 7.
+- **Game controllers:** a virtual Xbox-style pad with HID support.
+
+**Fixed (after two independent reviews)**
+- A service that never answers a control request no longer blocks the service manager; the call fails after 30 seconds.
+- Closed Microsoft DLLs that had slipped into the system image were removed.
+
+**Tested (in virtual machines)**
+- 1,345 unit tests pass, 0 fail. The system image builds in normal and safe mode, and the safe mode boots.
+- Test corpus, now 868 programs: **814 pass, 52 known failures with written reasons**, plus 1 failure (see below). With 8 virtual CPUs and UEFI: 816 pass, 52 known failures, 0 unexpected.
+- GUI tests: 108 checks pass, 0 fail. Chromium and Chrome 5 of 5 steps, Electron 7 of 7, VSCodium 2 of 2. The new screens (default apps, tray icon with tooltip, Task Manager listing the service manager) were looked at by hand.
+
+**Known issues**
+- The task scheduler does not work yet (the Wine version is a stub).
+- DirectInput on the virtual game pad fails; four script-host tests differ from Windows (cause not investigated); damaged WAV or AVI files can crash Wine's own media player DLLs.
+- There is no admin prompt (UAC) yet, VSCodium still crashes with the sandbox on, and video decoding does not exist yet.
+- One test (`ncrypt_persist_read`, reads a saved key after a restart) failed in the long default run and passed in three other runs, so it is intermittent. Cause not found yet.
+- Nothing has run on a real PC yet.
 
 ---
 

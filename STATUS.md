@@ -10,8 +10,8 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 |---|---|
 | Code | about 360,000 lines of Rust (kernel and libraries about 257,000, Windows system DLLs and apps about 82,000, build tools about 20,000); about 500,000 lines counting C test programs, test scripts and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
 | Unit tests | 1,236 pass, 0 fail |
-| Test corpus | 771 programs (64-bit and 32-bit builds): **734 pass, 37 known failures with written reasons, 0 unexpected** |
-| Same corpus, 8 virtual CPUs | 733 pass, 37 known failures; 1 test fails now and then (a 32-bit OpenGL test running too long), cause not found yet |
+| Test corpus | 868 programs (64-bit and 32-bit builds): **814 pass, 52 known failures with written reasons**, 1 intermittent failure (a saved-key read after restart) |
+| Same corpus, 8 virtual CPUs | 816 pass, 52 known failures, 0 unexpected |
 | GUI scenarios | 28 scripted scenarios, 97 screenshot checks, all pass |
 | App scenarios | 9 apps pass in the last run (Notepad++, 7-Zip, SumatraPDF, Doom, installers) |
 | Browser tests | Chromium and Chrome pass their test ladders; Electron and VSCodium were tested earlier |
@@ -56,7 +56,7 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-**Run 5e3, "Windows basics"**, resumed on 15 December after a two-day pause. Six areas are being built side by side and each already has first work saved: services and the task scheduler, helper programs and runtimes (regsvr32, rundll32, Visual C++ and DirectX installers, PowerShell 7, .NET 8 and 9, plus Node.js, git and pip checks), shell integration (file associations, tray icons, drag and drop, startup apps), secrets and crypto (DPAPI, Credential Manager, CNG), browser sandboxing and an admin prompt, and game controllers and video playback. After that come a merge, a full test pass and two independent reviews. Nothing here counts as working until it has passed those.
+Nothing is mid-run right now. Run 5e3 ("Windows basics") is finished and tested (see PATCHNOTES.md, 16 December). Next in line: GPU part 2, laptop support, Bluetooth, NTFS and webcams, then Windows driver support.
 
 ## Next (plans, not promises)
 

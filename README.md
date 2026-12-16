@@ -42,7 +42,7 @@ All screenshots are unretouched captures of CrustOS running in QEMU.
 
 ## What is tested, and how
 
-CrustOS has a test corpus of 771 programs (C, C++, Rust, .NET, 32-bit and 64-bit builds), many with expected output recorded on a real Windows machine, plus scripted GUI scenarios that boot the OS in QEMU, drive it with keyboard and mouse and compare screenshots. **At the last full run, 734 of the 771 programs passed; the other 37 are known failures with written reasons** (nothing unexpected failed). More in [STATUS.md](STATUS.md).
+CrustOS has a test corpus of 868 programs (C, C++, Rust, .NET, 32-bit and 64-bit builds), many with expected output recorded on a real Windows machine, plus scripted GUI scenarios that boot the OS in QEMU, drive it with keyboard and mouse and compare screenshots. **At the last full run, 734 of the 771 programs passed; the other 37 are known failures with written reasons** (nothing unexpected failed). More in [STATUS.md](STATUS.md).
 
 ## Known limits
 
@@ -58,7 +58,7 @@ CrustOS has a test corpus of 771 programs (C, C++, Rust, .NET, 32-bit and 64-bit
 
 CrustOS is meant to be a daily OS that runs the programs people already have. Many apps depend on drivers or on the plumbing around them, so that is where the work is heading. Plans, not promises, roughly in this order:
 
-1. **Windows basics (in progress, paused):** services and the task scheduler, installer helper programs and runtimes (Visual C++, DirectX, .NET 8/9, PowerShell 7), file associations, tray icons and drag and drop, saved passwords and encryption, the browser sandbox, game controllers, video playback.
+1. **Windows basics (built and tested; task scheduler, admin prompt and video still missing):** services and the task scheduler, installer helper programs and runtimes (Visual C++, DirectX, .NET 8/9, PowerShell 7), file associations, tray icons and drag and drop, saved passwords and encryption, the browser sandbox, game controllers, video playback.
 2. **Real GPU drivers, NVIDIA first**, then AMD and Intel: real rendering and Vulkan instead of the CPU.
 3. **Laptops:** Intel Wi-Fi, battery, power and touchpad support.
 4. **Bluetooth, NTFS drives and webcams.**
