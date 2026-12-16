@@ -4,6 +4,13 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 16 December 2026: GPU part 2 started
+
+**In progress**
+- Run 5e4: NVIDIA's firmware-managed engine and display, a libdrm shim for Mesa on CrustOS, NVK, and the shared plumbing for AMD and Intel drivers. Built and tested against fake graphics cards in virtual machines only; real graphics cards stay untested and everything is off by default. Results will be posted here once tested.
+
+---
+
 ## 16 December 2026: Windows basics (run 5e3), tested
 
 **Added**

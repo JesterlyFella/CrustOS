@@ -56,7 +56,7 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-Nothing is mid-run right now. Run 5e3 ("Windows basics") is finished and tested (see PATCHNOTES.md, 16 December). Next in line: GPU part 2, laptop support, Bluetooth, NTFS and webcams, then Windows driver support.
+**Run 5e4, "GPU part 2"**, started 16 December. Three areas are built side by side first: NVIDIA (the firmware-managed engine, interrupts and display), the libdrm shim plus NVK (Mesa's NVIDIA Vulkan driver) for Windows programs, and the shared graphics plumbing that AMD and Intel drivers need. AMD and Intel follow on top. Nothing here can be tested on a real graphics card yet: it is tested against fake cards in virtual machines, and everything stays off by default and falls back to the plain framebuffer. Nothing counts as working until it has passed a full test pass and two reviews.
 
 ## Next (plans, not promises)
 
