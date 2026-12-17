@@ -1,6 +1,6 @@
 # CrustOS status
 
-Last updated: 15 December 2026. Version 0.1 "Ferrous".
+Last updated: 17 December 2026. Version 0.1 "Ferrous".
 
 CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows programs. This page says what works, how it was checked, and what doesn't. **Everything was tested in virtual machines (mostly QEMU). Nothing has run on a physical PC yet.**
 
@@ -53,6 +53,10 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 - No debugger works; 16-bit programs don't run
 - 3D is software-rendered, so modern games are too slow
 - One test in the 32-bit OpenGL group sometimes runs too long on 8 CPUs
+
+## In progress
+
+**Run 5f, "laptop basics"**, started 17 December: a laptop boot report, Wi-Fi drivers for Intel, Realtek, MediaTek and Qualcomm chips, complete touchpad gestures, USB Ethernet, laptop audio and storage, and battery and power handling. Nothing is built or verified yet; this entry will turn into a results section when it is.
 
 ## Just finished
 
