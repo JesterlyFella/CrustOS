@@ -4,6 +4,34 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 17 December 2026: Laptop basics (run 5f), partly done
+
+Written and tested in virtual machines and against software models of the chips. **Nothing has run on a real laptop**, and the chip models were written from the same sources as the drivers, so they prove the code is consistent, not that a real chip agrees.
+
+**Added**
+- A laptop hardware report (written to the USB stick and shown on screen), a "safe laptop mode" in the boot menu that switches off every new driver, and an early boot menu (press F8) that can also switch off the storage and IOMMU drivers.
+- Wi-Fi drivers: Intel Wi-Fi 6/6E (AX200, AX201, AX210, AX211), Realtek RTL8822CE, MediaTek MT7921/MT7922. Wi-Fi stack: real link speeds, HT/VHT/HE/EHT, regulatory domains, hidden networks, roaming, WPA3, Enhanced Open, WPA2/WPA3-Enterprise (PEAP, TTLS, TLS) and an off-by-default captive-portal check.
+- Touchpads and touch: one gesture engine for every pad (tap, two-finger scroll with momentum, pinch, three- and four-finger swipes, palm and thumb rejection, disable while typing), I2C and interrupt-driven I2C-HID pads, PS/2 Synaptics pads, touch screens and pens, smooth mouse-wheel input.
+- USB Ethernet (CDC-ECM, CDC-NCM, RNDIS, Realtek and ASIX dongles), Intel VMD and RST RAID-On disks, Intel laptop audio with a fix-up table for common codecs.
+- Power: battery status for programs, Balanced, Saver and Performance plans, lid actions, low-battery warnings, a standby mode, CPU power states, NVMe power saving, and IOMMU hand-off.
+
+**Not done**
+- Qualcomm Wi-Fi (ath10k, ath11k) was not written.
+- Recognised but not driven: older Intel Wi-Fi (7260 to 9560), Intel BE200, Realtek rtw89 and the other rtw88 chips, MediaTek MT7925.
+- Real sleep (S3) is not implemented; "standby" turns the screen off and slows the system down.
+- Intel power-button and hotkey devices, keyboard backlight keys, and Elantech and ALPS touchpads in absolute mode.
+- Gesture speeds and thresholds are first guesses and untuned.
+
+**Fixed**
+- A test that raced on the shared graphics memory list, and an out-of-date lock file in a test project.
+
+**Tested (in virtual machines)**
+- 1,653 unit tests pass. Builds (normal and safe) work and the safe mode boots.
+- Test corpus: 818 of 875 pass, 56 known failures with written reasons, 1 failure (the SDL timer check, which passes alone). With 8 virtual CPUs and UEFI: 818 pass, 56 known, 1 intermittent failure (a 32-bit OpenGL test that sometimes runs too long on 8 CPUs).
+- 108 screenshot checks pass; the Wi-Fi simulation (13 checks) and the USB tests pass; Chromium, Chrome, Electron and VSCodium ladders pass.
+
+---
+
 ## 16 December 2026: GPU part 2 (run 5e4), partly done
 
 **Added (against fake graphics cards only)**

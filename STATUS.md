@@ -9,9 +9,9 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 | | |
 |---|---|
 | Code | about 360,000 lines of Rust (kernel and libraries about 257,000, Windows system DLLs and apps about 82,000, build tools about 20,000); about 500,000 lines counting C test programs, test scripts and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
-| Unit tests | 1,403 pass, 0 fail |
+| Unit tests | 1,653 pass, 0 fail |
 | Test corpus | 875 programs (64-bit and 32-bit builds): **818 pass, 56 known failures with written reasons**, 1 failure (an SDL timer check that drifts after another timer test in the same boot; passes alone) |
-| Same corpus, 8 virtual CPUs | 819 pass, 56 known failures, 0 unexpected |
+| Same corpus, 8 virtual CPUs | 818 pass, 56 known failures, 1 intermittent failure (a 32-bit OpenGL test that sometimes runs too long on 8 CPUs) |
 | GUI scenarios | scripted scenarios, 108 screenshot checks, all pass |
 | App scenarios | 9 apps pass in the last run (Notepad++, 7-Zip, SumatraPDF, Doom, installers) |
 | Browser tests | Chromium and Chrome pass their test ladders; Electron and VSCodium were tested earlier |
@@ -31,6 +31,8 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 | Run 5c | Chromium, Chrome, Electron |
 | Run 5e | GPU driver groundwork (NVIDIA, AMD, Intel) |
 | Run 5e2 | **32-bit Windows programs** (installers, older apps and games, Steam's client) |
+| Run 5e4 | GPU part 2, partly: fake-card groundwork, no Vulkan driver yet |
+| Run 5f | Laptop basics, partly: Wi-Fi drivers, touchpads, USB Ethernet, power (nothing tried on a real laptop) |
 | Storage fixes | A failed disk write or failed writer start no longer leaves a broken file, and a flush really reaches the disk |
 
 ## Works today
@@ -56,9 +58,14 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-**Run 5f, "laptop basics"**, started 17 December: a laptop boot report, Wi-Fi drivers for Intel, Realtek, MediaTek and Qualcomm chips, complete touchpad gestures, USB Ethernet, laptop audio and storage, and battery and power handling. Nothing is built or verified yet; this entry will turn into a results section when it is.
+**Run 5g**, started 17 December: Bluetooth (adapters, headsets, mice and keyboards), NTFS drives (read and write), webcams, and the Wi-Fi chips run 5f did not finish (Qualcomm, older Intel, Realtek rtw89, MediaTek MT7925). Nothing is built or verified yet.
 
 ## Just finished
+
+**Run 5f, "laptop basics"**, 17 December: **partly done**. Built and tested in virtual machines and against software models of the chips; nothing has run on a real laptop.
+
+- Done: a laptop hardware report and safe laptop mode, Wi-Fi drivers for Intel AX200 to AX211, Realtek RTL8822CE and MediaTek MT7921/MT7922, a fuller Wi-Fi stack (speeds, 6 GHz rules, Enterprise logins, hidden networks), a complete touchpad gesture engine, USB Ethernet, Intel VMD and RST disks, laptop audio fix-ups, battery and power plans.
+- **Not done:** Qualcomm Wi-Fi; older Intel Wi-Fi, Realtek rtw89 and MediaTek MT7925 are recognised only; real sleep (S3) is not implemented; some hotkey devices are missing; gesture tuning is guesswork until it runs on a real pad.
 
 **Run 5e4, "GPU part 2"**, 16 December: **partly done**. Built and tested against fake graphics cards in virtual machines only; nothing has run on a real graphics card.
 
@@ -70,8 +77,8 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 1. Finish Windows basics
 2. Real GPU drivers: finish the Vulkan drivers and the C graphics core, then AMD and Intel
-3. Laptops: Wi-Fi, battery and power, touchpads
-4. Bluetooth, NTFS drives and webcams
+3. Laptops: finish the remaining Wi-Fi chips and real sleep (the rest of laptops is in run 5f)
+4. Bluetooth, NTFS drives and webcams (run 5g, in progress)
 5. **Windows driver compatibility:** user-mode drivers (UMDF) first, then kernel-mode `.sys` drivers (KMDF/WDM), so apps and devices that depend on their own driver can run. Today no Windows driver loads.
 6. An idle-memory check on a 32 GB machine (the aim is a few percent used when idle)
 7. Reliability, memory management, multi-core speed, file permissions, multiple monitors, sleep, snapshots and updates, an app SDK
