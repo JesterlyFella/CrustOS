@@ -4,10 +4,26 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
-## 16 December 2026: GPU part 2 started
+## 16 December 2026: GPU part 2 (run 5e4), partly done
 
-**In progress**
-- Run 5e4: NVIDIA's firmware-managed engine and display, a libdrm shim for Mesa on CrustOS, NVK, and the shared plumbing for AMD and Intel drivers. Built and tested against fake graphics cards in virtual machines only; real graphics cards stay untested and everything is off by default. Results will be posted here once tested.
+**Added (against fake graphics cards only)**
+- NVIDIA: the firmware-managed engine (channels, fences, interrupts, memory mapping) runs against a model of the firmware; display reading and mode validation are written.
+- A libdrm shim for Mesa-style graphics code, and fake NVIDIA, Intel and AMD cards that its tests run on.
+- Shared Linux-driver plumbing: kernel memory mapping, buffer management, a scheduler, and scanout takeover.
+
+**Fixed**
+- Two ways a bad graphics request could crash the kernel (integer overflow in a buffer-mapping call and in framebuffer creation), a GPU boot that could wait for an hour on a bad firmware value, memory freed while a job might still use it, and a probe that wrote to a graphics card's PCI settings when it should not.
+- **Saved data was lost after a hard power-off in some cases.** A flush of a file in the user's folders did not reach the disk on machines without a disk-backed C: drive, and MoveFileEx ignored its write-through flag. Both now reach the disk. (Found because a saved-key test failed in every full run.)
+
+**Not done**
+- The Vulkan drivers for NVIDIA, AMD and Intel (NVK, RADV, ANV) are not built; no Vulkan driver lists a card.
+- The real AMD and Intel kernel drivers are not ported (they need a C graphics core that is not written). NVIDIA mode setting and its boot and unload paths on older cards are missing.
+- Nothing has run on a real graphics card.
+
+**Tested (in virtual machines)**
+- 1,403 unit tests pass, 0 fail. Builds (normal and safe) work and the safe mode boots.
+- Test corpus, now 875 programs: **818 pass, 56 known failures with written reasons**, 1 failure (an SDL timer check that drifts after another timer test in the same boot; it passes alone). With 8 virtual CPUs and UEFI: 819 pass, 56 known failures, 0 unexpected (run just before the flush fix).
+- 108 screenshot checks pass; Chromium, Chrome, Electron and VSCodium test ladders pass.
 
 ---
 

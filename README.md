@@ -42,11 +42,11 @@ All screenshots are unretouched captures of CrustOS running in QEMU.
 
 ## What is tested, and how
 
-CrustOS has a test corpus of 868 programs (C, C++, Rust, .NET, 32-bit and 64-bit builds), many with expected output recorded on a real Windows machine, plus scripted GUI scenarios that boot the OS in QEMU, drive it with keyboard and mouse and compare screenshots. **At the last full run, 734 of the 771 programs passed; the other 37 are known failures with written reasons** (nothing unexpected failed). More in [STATUS.md](STATUS.md).
+CrustOS has a test corpus of 875 programs (C, C++, Rust, .NET, 32-bit and 64-bit builds), many with expected output recorded on a real Windows machine, plus scripted GUI scenarios that boot the OS in QEMU, drive it with keyboard and mouse and compare screenshots. **At the last full run, 818 of the 875 programs passed; 56 are known failures with written reasons and 1 (a timer check) fails when it follows another timer test.** More in [STATUS.md](STATUS.md).
 
 ## Known limits
 
-- **No real GPU yet.** All 3D is CPU-rendered. NVIDIA, AMD and Intel GPU drivers exist only as identification and early experiments, untested on real GPUs.
+- **No real GPU yet.** All 3D is CPU-rendered. NVIDIA, AMD and Intel GPU work exists only as identification, groundwork and tests against fake cards; no Vulkan GPU driver is built, and none has met a real GPU.
 - **Never run on a physical PC.** Drivers written from datasheets (Wi-Fi, some network cards, touchpads, controllers) have not met their hardware.
 - **No Bluetooth, NTFS, webcams, sleep or hibernate, USB audio, multiple monitors** yet. Wi-Fi works only against a simulated adapter.
 - **Little security.** Windows security objects exist so programs can query them, but there is one administrator, files are not protected from anyone and there are no passwords yet.

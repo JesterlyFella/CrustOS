@@ -9,10 +9,10 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 | | |
 |---|---|
 | Code | about 360,000 lines of Rust (kernel and libraries about 257,000, Windows system DLLs and apps about 82,000, build tools about 20,000); about 500,000 lines counting C test programs, test scripts and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
-| Unit tests | 1,236 pass, 0 fail |
-| Test corpus | 868 programs (64-bit and 32-bit builds): **814 pass, 52 known failures with written reasons**, 1 intermittent failure (a saved-key read after restart) |
-| Same corpus, 8 virtual CPUs | 816 pass, 52 known failures, 0 unexpected |
-| GUI scenarios | 28 scripted scenarios, 97 screenshot checks, all pass |
+| Unit tests | 1,403 pass, 0 fail |
+| Test corpus | 875 programs (64-bit and 32-bit builds): **818 pass, 56 known failures with written reasons**, 1 failure (an SDL timer check that drifts after another timer test in the same boot; passes alone) |
+| Same corpus, 8 virtual CPUs | 819 pass, 56 known failures, 0 unexpected |
+| GUI scenarios | scripted scenarios, 108 screenshot checks, all pass |
 | App scenarios | 9 apps pass in the last run (Notepad++, 7-Zip, SumatraPDF, Doom, installers) |
 | Browser tests | Chromium and Chrome pass their test ladders; Electron and VSCodium were tested earlier |
 
@@ -54,14 +54,18 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 - 3D is software-rendered, so modern games are too slow
 - One test in the 32-bit OpenGL group sometimes runs too long on 8 CPUs
 
-## In progress
+## Just finished
 
-**Run 5e4, "GPU part 2"**, started 16 December. Three areas are built side by side first: NVIDIA (the firmware-managed engine, interrupts and display), the libdrm shim plus NVK (Mesa's NVIDIA Vulkan driver) for Windows programs, and the shared graphics plumbing that AMD and Intel drivers need. AMD and Intel follow on top. Nothing here can be tested on a real graphics card yet: it is tested against fake cards in virtual machines, and everything stays off by default and falls back to the plain framebuffer. Nothing counts as working until it has passed a full test pass and two reviews.
+**Run 5e4, "GPU part 2"**, 16 December: **partly done**. Built and tested against fake graphics cards in virtual machines only; nothing has run on a real graphics card.
+
+- Done: NVIDIA's firmware-managed engine and interrupts (against a model of the firmware), a libdrm shim that lets Mesa-style Linux graphics code talk to CrustOS's graphics device, fake NVIDIA, AMD and Intel cards that exercise it, and most of the shared Linux-driver plumbing (memory mapping, buffer management, scheduler, scanout takeover).
+- **Not done:** the Vulkan drivers for NVIDIA, AMD and Intel (NVK, RADV, ANV) are not built, so no Vulkan driver lists a card yet. The real AMD and Intel kernel drivers are not ported (they need a C graphics core that is not written). NVIDIA mode setting, its boot path on older cards and its unload path are not written.
+- Everything is off by default and falls back to the plain framebuffer.
 
 ## Next (plans, not promises)
 
 1. Finish Windows basics
-2. Real GPU drivers: NVIDIA first, then AMD and Intel
+2. Real GPU drivers: finish the Vulkan drivers and the C graphics core, then AMD and Intel
 3. Laptops: Wi-Fi, battery and power, touchpads
 4. Bluetooth, NTFS drives and webcams
 5. **Windows driver compatibility:** user-mode drivers (UMDF) first, then kernel-mode `.sys` drivers (KMDF/WDM), so apps and devices that depend on their own driver can run. Today no Windows driver loads.
