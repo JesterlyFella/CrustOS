@@ -1,6 +1,6 @@
 # CrustOS status
 
-Last updated: 17 December 2026. Version 0.1 "Ferrous".
+Last updated: 18 December 2026. Version 0.1 "Ferrous".
 
 CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows programs. This page says what works, how it was checked, and what doesn't. **Everything was tested in virtual machines (mostly QEMU). Nothing has run on a physical PC yet.**
 
@@ -8,10 +8,10 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 | | |
 |---|---|
-| Code | about 360,000 lines of Rust (kernel and libraries about 257,000, Windows system DLLs and apps about 82,000, build tools about 20,000); about 500,000 lines counting C test programs, test scripts and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
-| Unit tests | 1,653 pass, 0 fail |
-| Test corpus | 875 programs (64-bit and 32-bit builds): **818 pass, 56 known failures with written reasons**, 1 failure (an SDL timer check that drifts after another timer test in the same boot; passes alone) |
-| Same corpus, 8 virtual CPUs | 818 pass, 56 known failures, 1 intermittent failure (a 32-bit OpenGL test that sometimes runs too long on 8 CPUs) |
+| Code | about 474,000 lines of Rust; about 717,000 lines of text in the repository counting C, headers, test programs, scripts, patches and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
+| Unit tests | 1,935 pass, 0 fail |
+| Test corpus | 876 programs (64-bit and 32-bit builds): **820 pass, 56 known failures with written reasons**, 0 other failures |
+| Same corpus, 8 virtual CPUs, UEFI | 820 pass, 56 known failures, 0 other failures |
 | GUI scenarios | scripted scenarios, 108 screenshot checks, all pass |
 | App scenarios | 9 apps pass in the last run (Notepad++, 7-Zip, SumatraPDF, Doom, installers) |
 | Browser tests | Chromium and Chrome pass their test ladders; Electron and VSCodium were tested earlier |
@@ -58,9 +58,15 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-**Run 5g**, started 17 December: Bluetooth (adapters, headsets, mice and keyboards), NTFS drives (read and write), webcams, and the Wi-Fi chips run 5f did not finish (Qualcomm, older Intel, Realtek rtw89, MediaTek MT7925). Nothing is built or verified yet.
+Nothing is running right now. Next up is Windows driver compatibility (run 6).
 
 ## Just finished
+
+**Run 5g, "Bluetooth, NTFS drives, webcams"**, 18 December: **partly done**. Built and tested in virtual machines against software models; nothing has run on a real Bluetooth adapter, webcam or Wi-Fi chip.
+
+- Done: a Bluetooth stack (pairing with a code check, remembered devices, keyboards and mice, a Settings page) tested against a simulated controller with a simulated phone and keyboard; NTFS drives, read and write on USB sticks (fixed disks stay read-only), with a checker and formatter; webcam support (UVC cameras) and a Camera app with a privacy prompt; the Intel, Realtek and MediaTek Wi-Fi drivers now boot against chip models.
+- **Not done:** Bluetooth has no low-energy pairing, no audio over Bluetooth that has been proven, and the USB adapter path has never run; NTFS has no check against Windows' own tools, no journal writes, and BitLocker drives stay locked; only the Camera app can use a webcam (Windows programs and browsers cannot yet); Qualcomm Wi-Fi is mock-only (ath10k management frames, ath11k not started); older Intel Wi-Fi, Realtek rtw89 and MediaTek MT7925 are still recognised only.
+- Found and fixed: the "SDL timer check" failure was the autosave writing a second 1.1 MB save without letting other threads run.
 
 **Run 5f, "laptop basics"**, 17 December: **partly done**. Built and tested in virtual machines and against software models of the chips; nothing has run on a real laptop.
 
@@ -77,8 +83,8 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 1. Finish Windows basics
 2. Real GPU drivers: finish the Vulkan drivers and the C graphics core, then AMD and Intel
-3. Laptops: finish the remaining Wi-Fi chips and real sleep (the rest of laptops is in run 5f)
-4. Bluetooth, NTFS drives and webcams (run 5g, in progress)
+3. Laptops: finish the remaining Wi-Fi chips (Qualcomm, older Intel, rtw89, MT7925) and real sleep
+4. Bluetooth: low-energy pairing, audio, the USB adapter on real hardware; webcams for Windows programs and browsers
 5. **Windows driver compatibility:** user-mode drivers (UMDF) first, then kernel-mode `.sys` drivers (KMDF/WDM), so apps and devices that depend on their own driver can run. Today no Windows driver loads.
 6. An idle-memory check on a 32 GB machine (the aim is a few percent used when idle)
 7. Reliability, memory management, multi-core speed, file permissions, multiple monitors, sleep, snapshots and updates, an app SDK

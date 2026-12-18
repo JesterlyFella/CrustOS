@@ -4,6 +4,36 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 18 December 2026: Bluetooth, NTFS drives and webcams (run 5g), partly done
+
+Written and tested in virtual machines and against software models. **Nothing has run on a real Bluetooth adapter, webcam, NTFS USB stick from a Windows PC or Wi-Fi chip.** The models were written from the same sources as the drivers, so they show the code is consistent, not that real hardware agrees.
+
+**Added**
+- Bluetooth: a stack for pairing (number check or PIN), remembered devices, keyboards and mice, file-style serial links, and a Settings page. Tested with a simulated controller, phone and keyboard; no radio is used.
+- NTFS drives: read and write on USB sticks (fixed disks stay read-only), with a built-in checker and formatter. Dirty or hibernated volumes open read-only; BitLocker drives show as locked.
+- Webcams: USB video cameras (UVC), MJPEG, photos and video, and a Camera app that asks permission first.
+- The Intel, Realtek and MediaTek Wi-Fi drivers now boot and connect (WPA2, WPA3, open) against models of the chips.
+- Qualcomm ath10k Wi-Fi: management frames only, against a mock.
+- A USB-keyboard early boot menu when no IOMMU translation is active, more detail in the hardware report, and the first steps of USB isochronous transfers.
+
+**Not done**
+- Bluetooth: no low-energy pairing, no audio path proven, and the USB adapter code has never run.
+- NTFS: never checked against Windows' own tools; no journal writes; read-write only on removable disks.
+- Webcams: only the Camera app can use them; Windows programs and browsers cannot.
+- Qualcomm ath11k not started; ath10k has no data path. Older Intel Wi-Fi, Intel BE200, Realtek rtw89 and MediaTek MT7925 are still recognised only.
+
+**Fixed**
+- Failed NTFS create, rename, remove and link operations are now undone, files behind foreign reparse points are refused, and clusters are freed only after the record lets go.
+- The "SDL timer check" failure: the autosave wrote a second 1.1 MB save without letting other threads run.
+- Webcam buffers are kept until the camera stops using them; Bluetooth vendor setup runs one step per service call.
+
+**Tested (in virtual machines)**
+- 1,935 unit tests pass.
+- Test corpus: 820 of 876 programs pass, 56 known failures with written reasons, 0 other failures. Same result with 8 virtual CPUs and UEFI.
+- 108 GUI screenshot checks pass; Bluetooth test 15 of 15; Wi-Fi tests 14 of 14 (stack) and 14 of 14 (chip models); USB test 6 of 6 scenarios (including NTFS read-write, dirty read-only and BitLocker locked); safe mode boots; Chromium, Chrome, Electron and VSCodium ladders pass.
+
+---
+
 ## 17 December 2026: Laptop basics (run 5f), partly done
 
 Written and tested in virtual machines and against software models of the chips. **Nothing has run on a real laptop**, and the chip models were written from the same sources as the drivers, so they prove the code is consistent, not that a real chip agrees.
