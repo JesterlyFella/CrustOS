@@ -9,9 +9,9 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 | | |
 |---|---|
 | Code | about 474,000 lines of Rust; about 717,000 lines of text in the repository counting C, headers, test programs, scripts, patches and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
-| Unit tests | 2,069 pass, 0 fail |
-| Test corpus | 888 programs (64-bit and 32-bit builds): **832 pass, 56 known failures with written reasons**, 0 other failures |
-| Same corpus, 8 virtual CPUs, UEFI | 832 pass, 56 known failures, 0 other failures |
+| Unit tests | 2,084 pass, 0 fail |
+| Test corpus | 890 programs (64-bit and 32-bit builds): **834 pass, 56 known failures with written reasons**, 0 other failures |
+| Same corpus, 8 virtual CPUs, UEFI | 834 pass, 56 known failures, 0 other failures |
 | GUI scenarios | scripted scenarios, 110 screenshot checks, all pass |
 | App scenarios | 9 apps pass in the last run (Notepad++, 7-Zip, SumatraPDF, Doom, installers) |
 | Browser tests | Chromium and Chrome pass their test ladders; Electron and VSCodium were tested earlier |
@@ -58,9 +58,16 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-Nothing is running right now. Next up: an idle-memory check.
+Nothing is running right now. Next up: reliability work.
 
 ## Just finished
+
+**Idle memory check**, 19 December: **partly done**. Measured in virtual machines at 2, 4 and 8 GB of RAM; a 32 GB machine was **not** measured, and there is no Windows image here, so nothing is compared with Windows.
+
+- Task Manager, Settings > System and the Windows memory calls now show one account that adds up to total RAM (used, heap, cache, programs, reserved, available). `cargo xtask memcheck` repeats the measurement and fails if the parts do not add up.
+- Idle, the system uses about 328 MiB: 16% of 2 GB, 8% of 4 GB, 4% of 8 GB. The boot ramdisk copy is freed after boot. Most of that is fixed cost (kernel, a 244 MiB file cache, kernel data); only the kernel heap reservation grows with RAM, capped at 768 MiB.
+- By extrapolation, not measurement, a 32 GB machine would sit near 1 to 3% in use when idle, with about 768 MiB reserved for the heap.
+- Two GUI checks failed in the first full run because the test PC went to sleep mid-run; both pass when rerun alone.
 
 **Run 6, "Windows driver compatibility"**, 18 December: **partly done**. Software test drivers in virtual machines only; no driver ever loaded on a real PC.
 
@@ -91,5 +98,5 @@ Nothing is running right now. Next up: an idle-memory check.
 3. Laptops: finish the remaining Wi-Fi chips (Qualcomm, older Intel, rtw89, MT7925) and real sleep
 4. Bluetooth: low-energy pairing, audio, the USB adapter on real hardware; webcams for Windows programs and browsers
 5. **Windows drivers for real hardware:** give devices memory ranges, interrupts and DMA, then more KMDF, WinUSB, power and signature checks. Software test drivers already load (run 6).
-6. An idle-memory check on a 32 GB machine (the aim is a few percent used when idle)
+6. Idle memory on a 32 GB machine: measured only at 2, 4 and 8 GB so far (see Just finished)
 7. Reliability, memory management, multi-core speed, file permissions, multiple monitors, sleep, snapshots and updates, an app SDK

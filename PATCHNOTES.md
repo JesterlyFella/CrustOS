@@ -4,6 +4,17 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 19 December 2026: idle memory account, partly done
+
+Measured in virtual machines at 2, 4 and 8 GB. Not measured at 32 GB, and not compared with Windows.
+
+**Changed**
+- Task Manager, Settings > System and the Windows memory calls use one memory account that adds up to total RAM.
+- The boot ramdisk copy of C: is freed after boot; idle use is about 328 MiB.
+- `cargo xtask memcheck` measures it and fails if the parts do not add up.
+
+---
+
 ## 18 December 2026: Windows driver compatibility (run 6), partly done
 
 Written and tested in virtual machines with **software test drivers only**. No driver was loaded on a real PC, and no vendor driver for real hardware can work yet.
