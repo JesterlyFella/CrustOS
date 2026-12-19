@@ -4,6 +4,35 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 18 December 2026: Windows driver compatibility (run 6), partly done
+
+Written and tested in virtual machines with **software test drivers only**. No driver was loaded on a real PC, and no vendor driver for real hardware can work yet.
+
+**Added**
+- A kernel driver loader (`NtLoadDriver`, `sc start`), a Windows kernel interface of about 700 real functions plus 33 documented stubs, kernel exception handling, and the Windows I/O model (all four I/O methods, pending requests, cancel, cleanup).
+- Plug-and-play: a device tree, bus enumeration, an INF installer (`pnputil`, `devcon`) and a Device Manager page in Settings.
+- KMDF for software drivers (121 of 458 framework functions), UMDF 2 user-mode drivers with a host process, and USB and HID driver stacks (a USB function driver and a HID minidriver run against simulated devices).
+- A driver developer guide, a `drivers` tool (build, list imports, coverage, run, test) and 15 sample drivers, including two of Microsoft's own MIT-licensed samples.
+- Safety: every driver must be allowed one by one, safe mode never loads third-party drivers, a "No third-party drivers" boot entry, quarantine after a fault, a readable crash screen, a watchdog, and a leaner "verifier" in debug builds.
+
+**Not done**
+- Drivers for real PCI or USB hardware cannot work: devices get no memory ranges, interrupts or DMA yet.
+- Driver signatures are not checked (unsigned drivers are labelled).
+- KMDF is 121 of 458 functions; calling any other one stops the machine and names it. UMDF has no hardware access.
+- Not implemented: WinUSB, isochronous USB, composite USB devices, power requests to drivers, several INF sections.
+- The driver watchdog deadline is per CPU, not per thread.
+- Out of scope for good: display (WDDM), network (NDIS), disk (storport) and file system filter drivers, and anti-cheat.
+
+**Fixed (found by review)**
+- A direct-I/O request of 16 MB or more could panic the kernel and 64 MB could corrupt the heap; a device deleted with an open handle was freed with the wrong size; cancelling a request could race with its completion; user pages locked by a driver are now pinned; boot loops caused by a bad driver are broken by a quarantine record.
+
+**Tested (in virtual machines)**
+- 2,069 unit tests pass.
+- Test corpus: 832 of 888 programs pass, 56 known failures with written reasons, 0 other failures. Same with 8 virtual CPUs and UEFI. All 12 driver tests pass (10 sample drivers and two Microsoft samples).
+- 110 GUI screenshot checks pass; Bluetooth 15 of 15; Wi-Fi 14 of 14 and 14 of 14; USB 6 of 6; safe mode boots; Chromium, Chrome, Electron and VSCodium ladders pass.
+
+---
+
 ## 18 December 2026: Bluetooth, NTFS drives and webcams (run 5g), partly done
 
 Written and tested in virtual machines and against software models. **Nothing has run on a real Bluetooth adapter, webcam, NTFS USB stick from a Windows PC or Wi-Fi chip.** The models were written from the same sources as the drivers, so they show the code is consistent, not that real hardware agrees.

@@ -9,10 +9,10 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 | | |
 |---|---|
 | Code | about 474,000 lines of Rust; about 717,000 lines of text in the repository counting C, headers, test programs, scripts, patches and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
-| Unit tests | 1,935 pass, 0 fail |
-| Test corpus | 876 programs (64-bit and 32-bit builds): **820 pass, 56 known failures with written reasons**, 0 other failures |
-| Same corpus, 8 virtual CPUs, UEFI | 820 pass, 56 known failures, 0 other failures |
-| GUI scenarios | scripted scenarios, 108 screenshot checks, all pass |
+| Unit tests | 2,069 pass, 0 fail |
+| Test corpus | 888 programs (64-bit and 32-bit builds): **832 pass, 56 known failures with written reasons**, 0 other failures |
+| Same corpus, 8 virtual CPUs, UEFI | 832 pass, 56 known failures, 0 other failures |
+| GUI scenarios | scripted scenarios, 110 screenshot checks, all pass |
 | App scenarios | 9 apps pass in the last run (Notepad++, 7-Zip, SumatraPDF, Doom, installers) |
 | Browser tests | Chromium and Chrome pass their test ladders; Electron and VSCodium were tested earlier |
 
@@ -58,9 +58,14 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-**Run 6, Windows driver compatibility**, built 18 December and being checked now: a driver loader, a large part of the Windows kernel interface (about 700 functions), plug-and-play and INF installs, a first slice of KMDF, UMDF 2 user-mode drivers, and USB and HID driver stacks. It runs software test drivers in virtual machines. **It cannot run drivers for real hardware yet** (devices get no memory ranges, interrupts or DMA), and driver signatures are not checked. Results will be posted when the checks finish.
+Nothing is running right now. Next up: an idle-memory check.
 
 ## Just finished
+
+**Run 6, "Windows driver compatibility"**, 18 December: **partly done**. Software test drivers in virtual machines only; no driver ever loaded on a real PC.
+
+- Done: a driver loader, about 700 Windows kernel functions, plug-and-play with INF installs and a Device Manager, KMDF for software drivers (121 of 458 functions), UMDF 2 user-mode drivers, USB and HID driver stacks against simulated devices, a developer guide and 15 sample drivers, and safety rails (per-driver allow, no drivers in safe mode, quarantine, crash screen).
+- **Not done:** drivers for real PCI or USB hardware cannot work yet (no memory ranges, interrupts or DMA for devices); driver signatures are not checked; WinUSB, isochronous USB, power requests and parts of the INF installer are missing. Display, network, disk and file system filter drivers and anti-cheat are out of scope.
 
 **Run 5g, "Bluetooth, NTFS drives, webcams"**, 18 December: **partly done**. Built and tested in virtual machines against software models; nothing has run on a real Bluetooth adapter, webcam or Wi-Fi chip.
 
@@ -85,6 +90,6 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 2. Real GPU drivers: finish the Vulkan drivers and the C graphics core, then AMD and Intel
 3. Laptops: finish the remaining Wi-Fi chips (Qualcomm, older Intel, rtw89, MT7925) and real sleep
 4. Bluetooth: low-energy pairing, audio, the USB adapter on real hardware; webcams for Windows programs and browsers
-5. **Windows driver compatibility:** user-mode drivers (UMDF) first, then kernel-mode `.sys` drivers (KMDF/WDM), so apps and devices that depend on their own driver can run. Today no Windows driver loads.
+5. **Windows drivers for real hardware:** give devices memory ranges, interrupts and DMA, then more KMDF, WinUSB, power and signature checks. Software test drivers already load (run 6).
 6. An idle-memory check on a 32 GB machine (the aim is a few percent used when idle)
 7. Reliability, memory management, multi-core speed, file permissions, multiple monitors, sleep, snapshots and updates, an app SDK

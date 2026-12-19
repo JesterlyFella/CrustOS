@@ -63,7 +63,7 @@ CrustOS is meant to be a daily OS that runs the programs people already have. Ma
 2. **Real GPU drivers, NVIDIA first**, then AMD and Intel: real rendering and Vulkan instead of the CPU.
 3. **Laptops:** the remaining Wi-Fi chips and real sleep (Wi-Fi drivers, touchpads, battery and power came in run 5f, untested on real laptops).
 4. **Bluetooth, NTFS drives and webcams:** first versions came in run 5g (virtual machines only); still missing are Bluetooth low-energy and audio, and webcams for Windows programs and browsers.
-5. **Windows driver compatibility:** running real Windows drivers. First user-mode drivers (UMDF), then kernel-mode ones (KMDF and WDM `.sys` files), so vendor tools and devices that ship their own driver can work. This is a big piece of its own and the main goal behind the daily-OS idea. Kernel anti-cheat stays out of scope for good.
+5. **Windows driver compatibility:** first version done in run 6 for software test drivers; real-hardware drivers still need device resources (memory ranges, interrupts, DMA). Original aim: running real Windows drivers. First user-mode drivers (UMDF), then kernel-mode ones (KMDF and WDM `.sys` files), so vendor tools and devices that ship their own driver can work. This is a big piece of its own and the main goal behind the daily-OS idea. Kernel anti-cheat stays out of scope for good.
 6. **After that:** a reliability pass, a smarter memory system with a leaner idle footprint, multi-core speed (splitting the big kernel lock), real file permissions, multiple monitors and refresh rates, sleep and USB audio, snapshots and safe updates, and an SDK for writing CrustOS apps in Rust.
 
 ## Status
