@@ -58,7 +58,7 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-Nothing is running right now. Next up is Windows driver compatibility (run 6).
+**Run 6, Windows driver compatibility**, built 18 December and being checked now: a driver loader, a large part of the Windows kernel interface (about 700 functions), plug-and-play and INF installs, a first slice of KMDF, UMDF 2 user-mode drivers, and USB and HID driver stacks. It runs software test drivers in virtual machines. **It cannot run drivers for real hardware yet** (devices get no memory ranges, interrupts or DMA), and driver signatures are not checked. Results will be posted when the checks finish.
 
 ## Just finished
 
