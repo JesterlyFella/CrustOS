@@ -8,7 +8,7 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 | | |
 |---|---|
-| Code | about 474,000 lines of Rust; about 717,000 lines of text in the repository counting C, headers, test programs, scripts, patches and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
+| Code | about 514,000 lines of Rust; about 768,000 lines of text in the repository counting C, headers, test programs, scripts, patches and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
 | Unit tests | 2,092 pass, 0 fail |
 | Test corpus | 892 programs (64-bit and 32-bit builds): **836 pass, 56 known failures with written reasons**, 0 other failures |
 | Same corpus, 8 virtual CPUs, UEFI | 834 pass, 56 known failures, 0 other failures |

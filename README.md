@@ -4,7 +4,7 @@
 
 ![The CrustOS desktop](screenshots/desktop.png)
 
-CrustOS boots from BIOS or UEFI straight into its own software-rendered desktop. There is no Linux underneath and no Windows code: the kernel, the shell, the apps, the network stack, the drivers and the Windows system DLLs (`ntdll`, `kernelbase`, `kernel32`, `advapi32` and more) are written for it, in Rust. About 360,000 lines of Rust (about 500,000 lines of everything we wrote, counting C test programs, test scripts and docs), nothing phoning home, no antivirus.
+CrustOS boots from BIOS or UEFI straight into its own software-rendered desktop. There is no Linux underneath and no Windows code: the kernel, the shell, the apps, the network stack, the drivers and the Windows system DLLs (`ntdll`, `kernelbase`, `kernel32`, `advapi32` and more) are written for it, in Rust. About 514,000 lines of Rust (about 620,000 lines of source in all, counting C test programs, test scripts and docs), nothing phoning home, no antivirus.
 
 Where Windows programs need more than that, CrustOS runs **Wine's unmodified DLLs** (user32, gdi32 and many others) on top of its own layers, plus open-source runtimes such as Wine Mono, Mesa, DXVK and Chromium. The source is not public yet; this repo is a showcase and a progress log.
 
@@ -31,19 +31,23 @@ All screenshots are unretouched captures of CrustOS running in QEMU.
 
 | | |
 |---|---|
-| ![The desktop](screenshots/desktop.png) The desktop after first-run setup | ![Start menu](screenshots/start-menu.png) The Start menu, with the "Install Google Chrome" entry |
-| ![Alt+Tab](screenshots/alt-tab.png) Alt+Tab with window previews | ![Task Manager](screenshots/task-manager.png) Task Manager: apps, programs and system processes |
+| ![The desktop](screenshots/desktop.png) The desktop after first-run setup | ![Start menu](screenshots/start-menu.png) The Start menu, with search and pinned apps |
+| ![Alt+Tab](screenshots/alt-tab.png) Alt+Tab with window previews | ![Task Manager](screenshots/task-manager.png) Task Manager's Performance page: memory in use, cache, kernel heap, available |
 | ![Doom](screenshots/doom.png) Chocolate Doom running Freedoom | ![Luanti](screenshots/luanti.png) Luanti, a 3D voxel game, in a window |
 | ![Steam](screenshots/steam.png) Steam, updated and at its sign-in window (nobody has signed in) | ![Direct3D 9, 32-bit](screenshots/d3d9-32bit.png) A 32-bit Direct3D 9 program |
 | ![OpenGL, 32-bit](screenshots/opengl-32bit.png) A 32-bit OpenGL scene | ![Inno Setup](screenshots/inno-setup.png) Inno Setup (32-bit) compiling an installer |
-| ![Notepad++](screenshots/notepadpp.png) Notepad++ (32-bit): a C file, a typed line, saved. The tab strip and status bar are black: a known bug | ![7-Zip](screenshots/7zip.png) 7-Zip's extract dialog |
-| ![SumatraPDF](screenshots/sumatrapdf.png) SumatraPDF showing a PDF | ![.NET WinForms](screenshots/dotnet-winforms.png) A .NET Windows Forms program (Wine Mono) |
+| ![Notepad++](screenshots/notepadpp.png) Notepad++ (32-bit): a C file, a typed line, saved. The tab strip and status bar are black: a known bug | ![7-Zip](screenshots/7zip.png) 7-Zip with files added to an archive |
+| ![SumatraPDF](screenshots/sumatrapdf.png) SumatraPDF showing a PDF | ![.NET WinForms](screenshots/dotnet-winforms.png) A .NET 10 Windows Forms program |
 | ![Minesweeper](screenshots/minesweeper.png) WineMine, clickable | ![Bluetooth](screenshots/bluetooth-pairing.png) Bluetooth pairing with a simulated keyboard (no radio) |
 | ![Camera](screenshots/camera-test-card.png) The Camera app on a simulated webcam (test card) | ![NTFS](screenshots/files-ntfs-usb.png) An NTFS USB stick in Files |
+| ![OpenArena](screenshots/openarena.png) OpenArena, a 3D shooter drawn by the CPU | ![Chrome](screenshots/chrome.png) Google Chrome installed from the taskbar entry |
+| ![VSCodium](screenshots/vscodium.png) VSCodium (Electron) with a saved file | ![Wi-Fi](screenshots/wifi.png) Wi-Fi settings, connected to a simulated network |
+| ![Memory](screenshots/memory-settings-system.png) Settings, System: the memory numbers add up to total RAM | ![Device Manager](screenshots/device-manager.png) Settings, Devices: the device tree with Windows driver status |
+| ![Windows drivers](screenshots/windows-drivers.png) Windows drivers: a software test driver loaded | |
 
 ## What is tested, and how
 
-CrustOS has a test corpus of 875 programs (C, C++, Rust, .NET, 32-bit and 64-bit builds), many with expected output recorded on a real Windows machine, plus scripted GUI scenarios that boot the OS in QEMU, drive it with keyboard and mouse and compare screenshots. **At the last full run, 818 of the 875 programs passed; 56 are known failures with written reasons and 1 (a timer check) fails when it follows another timer test.** More in [STATUS.md](STATUS.md).
+CrustOS has a test corpus of 892 programs (C, C++, Rust, .NET, 32-bit and 64-bit builds), many with expected output recorded on a real Windows machine, plus scripted GUI scenarios that boot the OS in QEMU, drive it with keyboard and mouse and compare screenshots. **At the last full run, 836 of the 892 programs passed; 56 are known failures with written reasons and 1 (a timer check) fails when it follows another timer test.** More in [STATUS.md](STATUS.md).
 
 ## Known limits
 
@@ -52,7 +56,7 @@ CrustOS has a test corpus of 875 programs (C, C++, Rust, .NET, 32-bit and 64-bit
 - **No sleep or hibernate, USB audio, multiple monitors** yet. Bluetooth, NTFS, webcam and Wi-Fi drivers exist but have only run against software models, never real hardware. Webcams work in the Camera app only.
 - **Little security.** Windows security objects exist so programs can query them, but there is one administrator, files are not protected from anyone and there are no passwords yet.
 - **One big kernel lock.** CPU-heavy programs use all cores; heavy system-call traffic does not scale yet.
-- **Windows programs are a moving target.** Many run, some run with visible gaps, some don't run. Kernel anti-cheat will never be supported. **Windows drivers (`.sys`, UMDF) do not load yet**; that is a planned goal (see below), so programs that need their own driver don't work today.
+- **Windows programs are a moving target.** Many run, some run with visible gaps, some don't run. Kernel anti-cheat will never be supported. **Windows drivers (`.sys`, UMDF) load only as software test drivers in virtual machines**; vendor drivers for real hardware do not work yet, so programs that need their own driver for real hardware don't work today.
 - **English only** for now.
 
 ## Goals in the works
