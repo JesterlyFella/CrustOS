@@ -4,6 +4,21 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 20 December 2026: reliability, partly done
+
+Tested in virtual machines only.
+
+**Added**
+- Kernel faults caused by one program end that program, not the system.
+- A hang watchdog (default 60 s, boot option `watchdog.seconds`).
+- Flush on `FlushFileBuffers`, `FILE_WRITE_THROUGH`, idle and power-off for FAT and NTFS drives; save retry with a visible warning.
+- `cargo xtask soak`, `fuzz`, `faulttest` (QEMU only).
+
+**Fixed**
+- Three memory leaks found by the soak test, and a larger handle table (262,144).
+
+---
+
 ## 19 December 2026: idle memory account, partly done
 
 Measured in virtual machines at 2, 4 and 8 GB. Not measured at 32 GB, and not compared with Windows.

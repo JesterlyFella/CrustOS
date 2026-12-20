@@ -9,7 +9,7 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 | | |
 |---|---|
 | Code | about 474,000 lines of Rust; about 717,000 lines of text in the repository counting C, headers, test programs, scripts, patches and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
-| Unit tests | 2,084 pass, 0 fail |
+| Unit tests | 2,090 pass, 0 fail |
 | Test corpus | 890 programs (64-bit and 32-bit builds): **834 pass, 56 known failures with written reasons**, 0 other failures |
 | Same corpus, 8 virtual CPUs, UEFI | 834 pass, 56 known failures, 0 other failures |
 | GUI scenarios | scripted scenarios, 110 screenshot checks, all pass |
@@ -58,9 +58,18 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-Nothing is running right now. Next up: reliability work.
+Nothing is running right now. Next up: memory management.
 
 ## Just finished
+
+**Run 1 of the later runs, "Reliability"**, 20 December: **partly done**. Built and tested in virtual machines only.
+
+- A program that panics the kernel or hits a kernel fault now ends alone with an error code and a message; the system keeps running. A watchdog turns a hung CPU into a report and the crash screen.
+- Data safety: flushing a file now flushes FAT/NTFS drives (USB sticks too), power-off flushes them, a failed save is retried and shown, an unreadable data disk is never written over.
+- A soak test found three real leaks (a program killed inside a window callback left about 590 KB behind; finished programs kept their module tables; closed windows kept their pixels). All fixed.
+- New QEMU-only commands: `cargo xtask soak`, `fuzz` and `faulttest` (power cuts, disk errors, killed programs). Passing: 3-minute soak, fuzz (10 x 20,000 calls), all fault tests.
+- Found and fixed along the way: a new idle drive flusher blocked file access and broke every browser test; the browser tests caught it.
+- **Not covered:** only short soaks were run (3 minutes, not hours); a kernel panic that is not tied to one program still stops the whole system; no test on real hardware; per-thread watchdog is not done.
 
 **Idle memory check**, 19 December: **partly done**. Measured in virtual machines at 2, 4 and 8 GB of RAM; a 32 GB machine was **not** measured, and there is no Windows image here, so nothing is compared with Windows.
 
