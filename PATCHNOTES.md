@@ -4,6 +4,18 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 20 December 2026: memory management, partly done
+
+Tested in virtual machines only. There is no pagefile yet.
+
+**Added**
+- A commit limit with proper out-of-memory errors, shown in Task Manager and Settings.
+- Cache reclaim under memory pressure, low-memory notifications, heap decommit.
+- Closer Windows behaviour for `VirtualAlloc`, `VirtualQuery` and sections; partial ASLR.
+- `cargo xtask memstress` (QEMU only).
+
+---
+
 ## 20 December 2026: reliability, partly done
 
 Tested in virtual machines only.

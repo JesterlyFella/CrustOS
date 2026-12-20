@@ -9,8 +9,8 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 | | |
 |---|---|
 | Code | about 474,000 lines of Rust; about 717,000 lines of text in the repository counting C, headers, test programs, scripts, patches and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
-| Unit tests | 2,090 pass, 0 fail |
-| Test corpus | 890 programs (64-bit and 32-bit builds): **834 pass, 56 known failures with written reasons**, 0 other failures |
+| Unit tests | 2,092 pass, 0 fail |
+| Test corpus | 892 programs (64-bit and 32-bit builds): **836 pass, 56 known failures with written reasons**, 0 other failures |
 | Same corpus, 8 virtual CPUs, UEFI | 834 pass, 56 known failures, 0 other failures |
 | GUI scenarios | scripted scenarios, 110 screenshot checks, all pass |
 | App scenarios | 9 apps pass in the last run (Notepad++, 7-Zip, SumatraPDF, Doom, installers) |
@@ -58,9 +58,17 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-Nothing is running right now. Next up: memory management.
+Nothing is running right now. Next up: multi-core speed.
 
 ## Just finished
+
+**Run 2 of the later runs, "Memory management"**, 20 December: **partly done**. Built and tested in virtual machines only.
+
+- Running out of memory now returns a proper out-of-memory error instead of killing the program with a bogus access violation. There is a commit limit, shown as "Committed" in Task Manager and Settings.
+- The file cache shrinks when RAM gets tight; programs can be told about low memory; heaps give freed memory back.
+- Windows memory calls (`VirtualAlloc`, `VirtualQuery`, sections) match recorded Windows answers more closely; handle rights are checked; stack cookies come from a proper random source; ASLR (random start offsets) for stacks, heaps and allocations.
+- New QEMU-only `cargo xtask memstress` passes at 512 MB, 1 GB and 2 GB guests.
+- **Not done:** no pagefile (nothing is swapped out; the commit limit is RAM minus the kernel's share); working-set trimming does nothing; program images, PEB/TEB and system DLLs are not randomised and there is no kernel ASLR; 64-bit programs cannot use write-watch memory yet (used by the .NET garbage collector); some Windows memory calls are still missing. Two tests are intermittent under load and pass alone.
 
 **Run 1 of the later runs, "Reliability"**, 20 December: **partly done**. Built and tested in virtual machines only.
 
