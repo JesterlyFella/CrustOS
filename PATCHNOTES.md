@@ -4,6 +4,20 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 23 December 2026: Discord in the browser, with screen sharing
+
+Tried by hand in a virtual machine (4 CPUs, now 6 GiB of memory).
+
+**Works**
+- Signing in to Discord, in Chrome and in the Discord app.
+- Discord in Chrome: scrolling, and sharing a window with other people.
+
+**Does not work yet**
+- The microphone, and sharing the whole screen.
+- The Discord app can stop responding when it is scrolled, and its window cannot be resized.
+
+---
+
 ## 23 December 2026: faster under load
 
 Tested in virtual machines only (4 CPUs, 4 GiB). Same disk and programs before and after; one run of the old build, two of the new one.
@@ -26,7 +40,6 @@ Tested in virtual machines only (4 CPUs, 4 GiB). Same disk and programs before a
 - New tests recorded on Windows: `net_enumreset`, `tp_reuse`.
 
 **Known limits**
-- Discord reaches its login page; signing in has not been tested.
 - No WebGL in Chrome, and pages are drawn by the CPU.
 - 4 GiB can fill up with Discord and several browser windows open.
 

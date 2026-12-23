@@ -49,7 +49,7 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 ## Known problems
 
 - Notepad++'s tab strip and status bar render black (both 64-bit and 32-bit)
-- Discord installs, opens and reaches its login page in the browser; signing in has not been tested
+- Discord in Chrome works, including signing in and sharing a window; the microphone and sharing the whole screen do not yet. The Discord app opens and signs in, but can stop responding when scrolled
 - Steam needs two switches that turn off Chromium's sandbox and GPU process
 - Wine's own Task Manager, Control Panel and some MSI wizard pages have gaps (CrustOS's own Task Manager works)
 - No debugger works; 16-bit programs don't run
