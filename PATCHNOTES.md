@@ -4,6 +4,34 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 23 December 2026: faster under load
+
+Tested in virtual machines only (4 CPUs, 4 GiB). Same disk and programs before and after; one run of the old build, two of the new one.
+
+| With Discord and a browser window already open | before | after |
+|---|---|---|
+| Discord's window, after the desktop | 38 s | 13 s |
+| Chrome's first page | 69 s | 13 s |
+| discord.com on screen | 11 s | 4 to 8 s |
+
+**Fixed**
+- `WSAEnumNetworkEvents` did not reset the event it is given, so a program watching a socket could spin for ever after the first byte.
+- A closed connection is reported at once, also while unread data is waiting.
+- Saves use a few large disk commands instead of about 400 small ones.
+- A slow disk no longer looks like a hang to the watchdog.
+
+**Added**
+- A write-back cache in front of drive C:. Three power cuts during saving lost no flushed file.
+- Thread-pool threads are used again instead of being made for each job.
+- New tests recorded on Windows: `net_enumreset`, `tp_reuse`.
+
+**Known limits**
+- Discord reaches its login page; signing in has not been tested.
+- No WebGL in Chrome, and pages are drawn by the CPU.
+- 4 GiB can fill up with Discord and several browser windows open.
+
+---
+
 ## 20 December 2026: memory management, partly done
 
 Tested in virtual machines only. There is no pagefile yet.
