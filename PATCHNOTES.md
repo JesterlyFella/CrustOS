@@ -4,6 +4,42 @@ Newest first. Everything below was tested in virtual machines (QEMU); nothing ha
 
 ---
 
+## 24 December 2026: Discord's new client, screen sharing, the main Windows commands
+
+Tested in virtual machines only (up to 8 CPUs). Discord and Steam were tested signed out.
+
+**New**
+- Discord's new native client (Phoenix) opens its window.
+- The way it copies the screen for sharing works in tests, 64- and 32-bit. A real call is not tested.
+- Recording what the machine plays (WASAPI loopback), for sharing the screen with sound.
+- Push to talk and other background keys are heard whatever is in front.
+- 28 Windows commands, among them certutil, curl, forfiles, netsh, shutdown, systeminfo, takeown, tar, tracert and tree. Several do only a part of what they do on Windows and say so.
+- find and findstr follow Windows' own answers for 337 command lines.
+- Time zones with daylight saving time. Programs got UTC before.
+- Extract all takes 7z and tar.
+- Programs for .NET 5 to 7 run on the .NET that is in the image.
+- 65 more open-source fonts for scripts people decorate their names with.
+
+**Fixed**
+- Restart on a machine with more than one CPU never came back.
+- Programs were told "out of memory" with half of the memory free.
+- Listing the fonts stopped the whole machine for 0.8 s. The system also needs about 100 MiB less.
+- Drop-down lists of older programs never appeared.
+- What a program painted at the wrong moment could stay invisible.
+- Games on Valve's old engine stopped with "Could not load hw.dll". Tested up to the point where the game asks for Steam.
+- A certificate from an unknown issuer was accepted by one of the ways programs check it.
+- A link clicked while Chrome was open did nothing.
+
+**Checked**
+- 897 of 965 test programs pass and 56 are known failures. Of the other 12, three known failures pass now, five had a wrong or missing recording, and two new tests (each 64- and 32-bit) show small differences from Windows.
+- Three power cuts and a restart lost nothing.
+
+**Known limits**
+- No page file: when all memory is really used, a program that needs more is stopped.
+- Short pauses remain while large programs start.
+
+---
+
 ## 23 December 2026: Discord in the browser, with screen sharing
 
 Tried by hand in a virtual machine (4 CPUs, now 6 GiB of memory).

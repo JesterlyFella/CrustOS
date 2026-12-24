@@ -4,7 +4,7 @@
 
 ![The CrustOS desktop](screenshots/desktop.png)
 
-CrustOS boots from BIOS or UEFI straight into its own software-rendered desktop. There is no Linux underneath and no Windows code: the kernel, the shell, the apps, the network stack, the drivers and the Windows system DLLs (`ntdll`, `kernelbase`, `kernel32`, `advapi32` and more) are written for it, in Rust. About 514,000 lines of Rust (about 620,000 lines of source in all, counting C test programs, test scripts and docs), nothing phoning home, no antivirus.
+CrustOS boots from BIOS or UEFI straight into its own software-rendered desktop. There is no Linux underneath and no Windows code: the kernel, the shell, the apps, the network stack, the drivers and the Windows system DLLs (`ntdll`, `kernelbase`, `kernel32`, `advapi32` and more) are written for it, in Rust. About 556,000 lines of Rust (about 828,000 lines of text in all, counting C, headers, test programs, test scripts, patches and docs), nothing phoning home, no antivirus.
 
 Where Windows programs need more than that, CrustOS runs **Wine's unmodified DLLs** (user32, gdi32 and many others) on top of its own layers, plus open-source runtimes such as Wine Mono, Mesa, DXVK and Chromium. The source is not public yet; this repo is a showcase and a progress log.
 
@@ -47,7 +47,7 @@ All screenshots are unretouched captures of CrustOS running in QEMU.
 
 ## What is tested, and how
 
-CrustOS has a test corpus of 892 programs (C, C++, Rust, .NET, 32-bit and 64-bit builds), many with expected output recorded on a real Windows machine, plus scripted GUI scenarios that boot the OS in QEMU, drive it with keyboard and mouse and compare screenshots. **At the last full run, 836 of the 892 programs passed; 56 are known failures with written reasons and 1 (a timer check) fails when it follows another timer test.** More in [STATUS.md](STATUS.md).
+CrustOS has a test corpus of 965 programs (C, C++, Rust, .NET, 32-bit and 64-bit builds), many with expected output recorded on a real Windows machine, plus scripted GUI scenarios that boot the OS in QEMU, drive it with keyboard and mouse and compare screenshots. **At the last full run (24 December, 8 virtual CPUs), 897 of the 965 programs passed and 56 are known failures with written reasons. Of the other 12, three known failures pass now, five had a wrong or missing recording, and two new tests (each 64- and 32-bit) show small differences from Windows.** More in [STATUS.md](STATUS.md).
 
 ## Known limits
 

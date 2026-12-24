@@ -1,6 +1,6 @@
 # CrustOS status
 
-Last updated: 18 December 2026. Version 0.1 "Ferrous".
+Last updated: 24 December 2026. Version 0.1 "Ferrous".
 
 CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows programs. This page says what works, how it was checked, and what doesn't. **Everything was tested in virtual machines (mostly QEMU). Nothing has run on a physical PC yet.**
 
@@ -8,10 +8,10 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 | | |
 |---|---|
-| Code | about 514,000 lines of Rust; about 768,000 lines of text in the repository counting C, headers, test programs, scripts, patches and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
-| Unit tests | 2,092 pass, 0 fail |
-| Test corpus | 892 programs (64-bit and 32-bit builds): **836 pass, 56 known failures with written reasons**, 0 other failures |
-| Same corpus, 8 virtual CPUs, UEFI | 834 pass, 56 known failures, 0 other failures |
+| Code | about 556,000 lines of Rust; about 828,000 lines of text in the repository counting C, headers, test programs, scripts, patches and docs. Wine, Mesa, DXVK and Chromium are separate downloads and not counted |
+| Unit tests | 2,092 pass, 0 fail (18 December) |
+| Test corpus, 8 virtual CPUs | 965 programs (64-bit and 32-bit builds): **897 pass, 56 known failures with written reasons**. The other 12: 3 known failures that pass now, 5 wrong or missing recordings, 2 new tests (each 64- and 32-bit) with small differences from Windows |
+| The corpus of 18 December, 8 virtual CPUs, UEFI | 892 programs: 834 pass, 56 known failures, 0 other failures |
 | GUI scenarios | scripted scenarios, 110 screenshot checks, all pass |
 | App scenarios | 9 apps pass in the last run (Notepad++, 7-Zip, SumatraPDF, Doom, installers) |
 | Browser tests | Chromium and Chrome pass their test ladders; Electron and VSCodium were tested earlier |
@@ -33,6 +33,7 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 | Run 5e2 | **32-bit Windows programs** (installers, older apps and games, Steam's client) |
 | Run 5e4 | GPU part 2, partly: fake-card groundwork, no Vulkan driver yet |
 | Run 5f | Laptop basics, partly: Wi-Fi drivers, touchpads, USB Ethernet, power (nothing tried on a real laptop) |
+| Every-day use | Discord, Steam and Chrome in daily use: fewer pauses, screen sharing, the main Windows commands, restart, time zones, more memory for programs |
 | Storage fixes | A failed disk write or failed writer start no longer leaves a broken file, and a flush really reaches the disk |
 
 ## Works today
@@ -49,7 +50,9 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 ## Known problems
 
 - Notepad++'s tab strip and status bar render black (both 64-bit and 32-bit)
-- Discord in Chrome works, including signing in and sharing a window; the microphone and sharing the whole screen do not yet. The Discord app opens and signs in, but can stop responding when scrolled
+- Discord in Chrome works, including signing in and sharing a window, a tab or the whole screen. Voices were delayed on the listener's side; a fix is in and has not been tried in a call
+- The Discord app opens and signs in. It could stop responding; several causes are fixed, and it scrolls and hovers in tests while signed out. Sharing the screen from the app froze in a real call; the missing part is there now and works in tests, not yet tried in a call
+- Discord's new native client (Phoenix) opens; signing in is not tested
 - Steam needs two switches that turn off Chromium's sandbox and GPU process
 - Wine's own Task Manager, Control Panel and some MSI wizard pages have gaps (CrustOS's own Task Manager works)
 - No debugger works; 16-bit programs don't run
@@ -58,7 +61,7 @@ CrustOS is a from-scratch x86_64 operating system in Rust that runs real Windows
 
 ## In progress
 
-Nothing is running right now. Next up: multi-core speed.
+Every-day use: the remaining short pauses while large programs start.
 
 ## Just finished
 
